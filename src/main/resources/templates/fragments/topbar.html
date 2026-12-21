@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<body>
+<div class="topbar-wrapper" th:fragment="bar(active)">
+    <link rel="stylesheet" th:href="@{/css/nawigacja.css}">
+
+    <div class="topbar">
+        <a class="brand" th:href="@{/wydarzenia}">34 BWDH "Bryg"</a>
+
+        <nav class="main-navigation">
+            <div class="nav-groups">
+
+                <details class="nav-dropdown"
+                         th:classappend="${active == 'wydarzenia' or active == 'zastepy' or active == 'magazyn'} ? ' has-active'">
+                    <summary>Organizacja</summary>
+                    <div class="nav-dropdown-menu">
+                        <a th:href="@{/wydarzenia}"
+                           th:classappend="${active == 'wydarzenia'} ? 'active'">Wydarzenia</a>
+
+                        <a th:href="@{/zastepy}"
+                           th:classappend="${active == 'zastepy'} ? 'active'">Zastępy</a>
+
+                        <a th:href="@{/magazyn}"
+                           th:if="${canManageKadra}"
+                           th:classappend="${active == 'magazyn'} ? 'active'">Magazyn</a>
+                    </div>
+                </details>
+
+                <details class="nav-dropdown"
+                         th:classappend="${active == 'rozkazy' or active == 'pomysly' or active == 'dokumenty' or active == 'kategoryzacja'} ? ' has-active'">
+                    <summary>Materiały</summary>
+                    <div class="nav-dropdown-menu">
+                        <a th:href="@{/rozkazy}"
+                           th:if="${canManageKadra}"
+                           th:classappend="${active == 'rozkazy'} ? 'active'">Rozkazy</a>
+
+                        <a th:href="@{/pomysly}"
+                           th:if="${canManageZastep}"
+                           th:classappend="${active == 'pomysly'} ? 'active'">Pomysły</a>
+
+                        <a th:href="@{/dokumenty}"
+                           th:if="${canManageKadra}"
+                           th:classappend="${active == 'dokumenty'} ? 'active'">Dokumenty</a>
+
+                        <a th:href="@{/kategoryzacja}"
+                           th:if="${canManageKadra}"
+                           th:classappend="${active == 'kategoryzacja'} ? 'active'">Kategoryzacja</a>
+                    </div>
+                </details>
+
+                <details class="nav-dropdown"
+                         th:classappend="${active == 'sprawnosci' or active == 'proby' or active == 'eproba'} ? ' has-active'">
+                    <summary>Rozwój</summary>
+                    <div class="nav-dropdown-menu">
+                        <a th:href="@{/sprawnosci}"
+                           th:classappend="${active == 'sprawnosci'} ? 'active'">Sprawności</a>
+
+                        <a th:href="@{/proby}"
+                           th:classappend="${active == 'proby'} ? 'active'">Próby</a>
+
+                        <a th:href="@{/eproba}"
+                           th:classappend="${active == 'eproba'} ? 'active'">e-Próba</a>
+                    </div>
+                </details>
+
+                <details class="nav-dropdown"
+                         th:if="${canManageUsers}"
+                         th:classappend="${active == 'uzytkownicy'} ? ' has-active'">
+                    <summary>Użytkownicy</summary>
+                    <div class="nav-dropdown-menu">
+                        <a th:href="@{/admin/uzytkownicy}"
+                           th:classappend="${active == 'uzytkownicy'} ? 'active'">
+                            Użytkownicy i harcerze
+                        </a>
+                    </div>
+                </details>
+
+            </div>
+
+            <div class="nav-account">
+                <span class="user-chip"
+                      th:text="${currentUser + ' · ' + currentRole}"></span>
+
+                <form th:action="@{/logout}" method="post">
+                    <input type="hidden"
+                           th:name="${_csrf.parameterName}"
+                           th:value="${_csrf.token}">
+
+                    <button type="submit" class="logout-btn">Wyloguj</button>
+                </form>
+            </div>
+        </nav>
+    </div>
+</div>
+</body>
+</html>

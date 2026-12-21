@@ -1,0 +1,392 @@
+.spr-strona {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 28px 24px 64px;
+}
+
+.spr-naglowek {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 18px;
+}
+
+.spr-naglowek h1 {
+    margin: 4px 0;
+    font-size: 2rem;
+}
+
+.spr-opis {
+    margin: 0;
+    color: var(--text-dim);
+    max-width: 62ch;
+}
+
+.spr-akcje {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: flex-end;
+}
+
+.spr-narzedzia {
+    display: grid;
+    grid-template-columns: minmax(200px, 1.6fr) minmax(160px, 1fr) minmax(140px, 0.8fr);
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.spr-narzedzia label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-dim);
+}
+
+.spr-narzedzia input,
+.spr-narzedzia select,
+.spr-modal-karta input,
+.spr-modal-karta select,
+.spr-modal-karta textarea {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0 12px;
+    font: inherit;
+    color: var(--text);
+    background: #fff;
+}
+
+.spr-narzedzia input,
+.spr-narzedzia select,
+.spr-modal-karta input,
+.spr-modal-karta select {
+    height: 42px;
+}
+
+.spr-modal-karta textarea {
+    padding: 10px 12px;
+    resize: vertical;
+    min-height: 120px;
+}
+
+.spr-uklad {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.9fr);
+    gap: 18px;
+    align-items: start;
+}
+
+.spr-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.spr-dzial {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.spr-dzial-naglowek {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+    background: #f8fafc;
+}
+
+.spr-dzial-naglowek::before {
+    content: "";
+    width: 28px;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--accent-dark, #0f2744);
+    flex-shrink: 0;
+}
+
+.spr-dzial-naglowek h2 {
+    margin: 0;
+    font-size: 1.05rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent-dark);
+}
+
+.spr-dzial-naglowek span {
+    margin-left: auto;
+    font-size: 0.82rem;
+    color: var(--text-dim);
+}
+
+.spr-sciezki {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 0;
+    padding: 8px 10px 14px;
+}
+
+.spr-karta {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px 10px;
+    border-radius: 12px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: background .15s, border-color .15s;
+}
+
+.spr-karta:hover {
+    background: #f4f8ff;
+    border-color: var(--border);
+}
+
+.spr-karta.aktywna {
+    background: var(--accent-light, #e8f0fe);
+    border-color: var(--accent, #2b6cb0);
+}
+
+.spr-karta-ikona {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #e2e8f0;
+    background: #f1f5f9;
+}
+
+.spr-karta-ikona.pusto {
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    color: var(--accent-dark);
+    font-size: 1.1rem;
+}
+
+.spr-ozn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    line-height: 1;
+}
+
+.spr-ozn.gwiazdki {
+    color: var(--orange, #e67e22);
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+}
+
+.spr-ozn.mistrzowska,
+.spr-ozn.proba {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    justify-content: center;
+    font-size: 0.85rem;
+    color: #fff;
+}
+
+.spr-ozn.mistrzowska {
+    background: #b45309;
+}
+
+.spr-ozn.proba {
+    background: var(--accent-dark, #0f2744);
+}
+
+.spr-ozn.pusto {
+    color: var(--text-dim);
+    font-weight: 600;
+}
+
+.spr-karta-nazwa {
+    font-weight: 700;
+    color: var(--accent-dark);
+    line-height: 1.25;
+}
+
+.spr-szczegoly {
+    position: sticky;
+    top: 16px;
+    padding: 20px 20px 16px;
+    min-height: 280px;
+}
+
+.spr-szczegoly h2 {
+    margin: 0 0 4px;
+    color: var(--accent-dark);
+    font-size: 1.35rem;
+}
+
+.spr-szczegoly .spr-meta {
+    color: var(--text-dim);
+    font-size: 0.92rem;
+    margin-bottom: 14px;
+}
+
+.spr-szczegoly-ikona {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #e2e8f0;
+    margin-bottom: 12px;
+    background: #f8fafc;
+}
+
+.spr-szczegoly h3 {
+    margin: 18px 0 8px;
+    font-size: 0.95rem;
+    color: var(--accent-dark);
+}
+
+.spr-zadania {
+    white-space: pre-wrap;
+    line-height: 1.45;
+    color: var(--text);
+    font-size: 0.95rem;
+}
+
+.spr-btn-rzad {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0 4px;
+}
+
+.spr-btn-rzad button {
+    font-size: 0.85rem;
+}
+
+.spr-pusto {
+    color: var(--text-dim);
+    text-align: center;
+    padding: 40px 12px;
+}
+
+.spr-powiazane,
+.spr-kto-ma {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.spr-powiazane li,
+.spr-kto-ma li {
+    padding: 6px 0;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    align-items: center;
+}
+
+.spr-wzor-podglad {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.spr-wzor-podglad img {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--border);
+}
+
+.spr-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+}
+
+.spr-modal-tlo {
+    position: absolute;
+    inset: 0;
+    background: rgba(16, 32, 64, 0.45);
+}
+
+.spr-modal-karta {
+    position: relative;
+    width: min(520px, 100%);
+    max-height: min(90vh, 720px);
+    overflow: auto;
+    background: #fff;
+    border-radius: 16px;
+    border-top: 4px solid var(--orange, #e67e22);
+    box-shadow: 0 20px 50px rgba(16, 32, 64, 0.25);
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.spr-modal-pasek {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.spr-modal-pasek h2 {
+    margin: 0;
+    color: var(--accent-dark);
+    font-size: 1.2rem;
+}
+
+.spr-x {
+    background: transparent;
+    border: 0;
+    color: var(--text-dim);
+    font-size: 1.6rem;
+    line-height: 1;
+    padding: 0 4px;
+    cursor: pointer;
+}
+
+.spr-modal-karta label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--accent-dark);
+}
+
+.spr-podpowiedz {
+    margin: 0;
+    color: var(--text-dim);
+    font-size: 0.82rem;
+}
+
+.spr-modal-stopka {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+@media (max-width: 900px) {
+    .spr-uklad {
+        grid-template-columns: 1fr;
+    }
+    .spr-szczegoly {
+        position: static;
+    }
+    .spr-narzedzia {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,23 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Zastępy - ZHR</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/moduly.css}">
+</head>
+<body>
+<div th:replace="~{fragments/topbar :: bar(active='zastepy')}"></div>
+
+<main th:replace="~{fragments/module-shell :: shell(
+    'zastepy',
+    'Zastępy',
+    'Organizacja zastępów, obrzędowość i zbiórki.'
+)}"></main>
+
+<script th:src="@{/js/api.js}"></script>
+<script th:src="@{/js/moduly.js}"></script>
+</body>
+</html>

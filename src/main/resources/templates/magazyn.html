@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Magazyn - ZHR</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/magazyn.css}">
+</head>
+<body>
+<div th:replace="~{fragments/topbar :: bar(active='magazyn')}"></div>
+
+<main class="magazyn-strona">
+    <header class="magazyn-naglowek">
+        <div>
+            <p class="module-eyebrow">PANEL JEDNOSTKI</p>
+            <h1>Magazyn</h1>
+            <p id="magazyn-opis" class="magazyn-opis">Ewidencja wyposażenia.</p>
+        </div>
+        <div class="magazyn-akcje" id="magazyn-akcje"></div>
+    </header>
+
+    <div id="alert-box" class="hidden" role="status" aria-live="polite"></div>
+
+    <section id="magazyn-tresc"></section>
+</main>
+
+<div id="modal-magazyn" class="mag-modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-magazyn-tytul">
+    <div class="mag-modal-tlo" data-zamknij="modal-magazyn"></div>
+    <form class="mag-modal-karta" id="form-magazyn">
+        <div class="mag-modal-pasek">
+            <h2 id="modal-magazyn-tytul">Magazyn</h2>
+            <button type="button" class="mag-x" data-zamknij="modal-magazyn" aria-label="Zamknij">×</button>
+        </div>
+        <label>
+            Nazwa magazynu
+            <input id="magazyn-nazwa" name="nazwa" required maxlength="200" placeholder="np. Blaszak">
+        </label>
+        <label>
+            Kwatermistrz
+            <select id="magazyn-kwatermistrz" name="kwatermistrzId"></select>
+        </label>
+        <p class="mag-podpowiedz">Wybór z listy osób, po imieniu i nazwisku. Nie wpisujesz ID.</p>
+        <div class="mag-modal-stopka">
+            <button type="button" class="secondary" data-zamknij="modal-magazyn">Anuluj</button>
+            <button type="submit">Zapisz</button>
+        </div>
+    </form>
+</div>
+
+<div id="modal-przedmiot" class="mag-modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-przedmiot-tytul">
+    <div class="mag-modal-tlo" data-zamknij="modal-przedmiot"></div>
+    <form class="mag-modal-karta" id="form-przedmiot">
+        <div class="mag-modal-pasek">
+            <h2 id="modal-przedmiot-tytul">Dodaj przedmiot</h2>
+            <button type="button" class="mag-x" data-zamknij="modal-przedmiot" aria-label="Zamknij">×</button>
+        </div>
+        <input type="hidden" id="przedmiot-id">
+        <label>
+            Nazwa
+            <input id="przedmiot-nazwa" required maxlength="200" placeholder="np. Dyszka">
+        </label>
+        <label>
+            Kategoria
+            <select id="przedmiot-kategoria"></select>
+        </label>
+        <label id="nowa-kategoria-pole" class="hidden">
+            Nowa kategoria
+            <input id="przedmiot-nowa-kategoria" maxlength="150" placeholder="Wpisz nazwę, trafi na listę kategorii">
+        </label>
+        <label>
+            Szacowana wartość
+            <input id="przedmiot-wartosc" inputmode="decimal" placeholder="0,00" autocomplete="off">
+        </label>
+        <label>
+            Miejsce
+            <input id="przedmiot-miejsce" maxlength="500" placeholder="np. po lewej, półka 2">
+        </label>
+        <div class="mag-modal-stopka">
+            <button type="button" class="secondary" data-zamknij="modal-przedmiot">Anuluj</button>
+            <button type="submit">Zapisz</button>
+        </div>
+    </form>
+</div>
+
+<div id="modal-klucz" class="mag-modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-klucz-tytul">
+    <div class="mag-modal-tlo" data-zamknij="modal-klucz"></div>
+    <form class="mag-modal-karta" id="form-klucz">
+        <div class="mag-modal-pasek">
+            <h2 id="modal-klucz-tytul">Nadaj klucz</h2>
+            <button type="button" class="mag-x" data-zamknij="modal-klucz" aria-label="Zamknij">×</button>
+        </div>
+        <label>
+            Osoba
+            <select id="klucz-osoba" required></select>
+        </label>
+        <p class="mag-podpowiedz">Wybór z listy osób, po imieniu i nazwisku.</p>
+        <div class="mag-modal-stopka">
+            <button type="button" class="secondary" data-zamknij="modal-klucz">Anuluj</button>
+            <button type="submit">Nadaj klucz</button>
+        </div>
+    </form>
+</div>
+
+<script th:src="@{/js/api.js}"></script>
+<script th:src="@{/js/magazyn.js}"></script>
+</body>
+</html>

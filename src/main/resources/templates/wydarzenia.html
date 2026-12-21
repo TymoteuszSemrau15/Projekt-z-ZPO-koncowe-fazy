@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Wydarzenia - ZHR</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/wydarzenia.css}">
+</head>
+<body th:attr="data-can-manage=${canManageEvents}">
+<div th:replace="~{fragments/topbar :: bar(active='wydarzenia')}"></div>
+<div class="container">
+    <div class="board-toolbar">
+        <h1>Kalendarz drużyny</h1>
+        <div class="filters">
+            <input type="search" id="filter-q" placeholder="Szukaj tytułu lub miejsca">
+            <select id="filter-typ">
+                <option value="">Wszystkie typy</option>
+                <option value="ZBIORKA_DRUZYNY">Zbiórka drużyny</option>
+                <option value="BIWAK">Biwak</option>
+                <option value="ZIMOWISKO">Zimowisko</option>
+                <option value="OBOS">Obóz</option>
+                <option value="AKCJA_ZZ">Akcja zastępu</option>
+                <option value="INNE">Inne</option>
+            </select>
+            <select id="filter-kiedy">
+                <option value="nadchodzace">Nadchodzące</option>
+                <option value="wszystkie">Wszystkie</option>
+                <option value="moje">Moje potwierdzone</option>
+            </select>
+            <button type="button" id="btn-new" th:if="${canManageEvents}">Nowe wydarzenie</button>
+        </div>
+    </div>
+    <div id="alert-box" class="success hidden"></div>
+
+    <section class="events-list-section">
+        <div class="calendar-section-header">
+            <div>
+                <h2>Wydarzenia drużyny</h2>
+                <p>Kliknij wydarzenie, żeby zobaczyć szczegóły albo przejść do bloków. Nowe wpisy z Google pojawiają się tutaj.</p>
+            </div>
+        </div>
+        <div id="events-list" class="events-list"></div>
+        <p id="events-empty" class="events-empty hidden">Brak wydarzeń spełniających filtry.</p>
+    </section>
+
+    <section class="google-calendar-section">
+        <div class="calendar-section-header">
+            <div>
+                <h2>Kalendarz Google</h2>
+                <p>Wspólny kalendarz drużyny.</p>
+            </div>
+            <a href="https://calendar.google.com/calendar/u/0/r"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn secondary">
+                Otwórz Google Calendar
+            </a>
+        </div>
+        <div class="google-calendar-frame">
+            <iframe
+                    src="https://calendar.google.com/calendar/embed?src=3df53fb3c9ccffc78144647d42cce6d3349816afbee0540bc52f8928ac46ffcd%40group.calendar.google.com&ctz=Europe%2FWarsaw"
+                    width="100%"
+                    height="650"
+                    frameborder="0"
+                    scrolling="no"
+                    loading="lazy"
+                    title="Kalendarz Google drużyny">
+            </iframe>
+        </div>
+    </section>
+</div>
+
+<div class="modal-overlay hidden" id="modal-event">
+    <div class="modal">
+        <div class="modal-header">
+            <h2 id="modal-title">Wydarzenie</h2>
+            <button type="button" class="modal-close" id="modal-close">&times;</button>
+        </div>
+        <label for="ev-tytul">Tytuł</label>
+        <input type="text" id="ev-tytul" maxlength="200">
+        <label for="ev-typ">Typ</label>
+        <select id="ev-typ">
+            <option value="ZBIORKA_DRUZYNY">Zbiórka drużyny</option>
+            <option value="BIWAK">Biwak</option>
+            <option value="ZIMOWISKO">Zimowisko</option>
+            <option value="OBOS">Obóz</option>
+            <option value="AKCJA_ZZ">Akcja zastępu</option>
+            <option value="INNE">Inne</option>
+        </select>
+        <label for="ev-start">Początek</label>
+        <input type="datetime-local" id="ev-start">
+        <label for="ev-end">Koniec</label>
+        <input type="datetime-local" id="ev-end">
+        <label for="ev-miejsce">Miejsce</label>
+        <input type="text" id="ev-miejsce" maxlength="255">
+        <label for="ev-opis">Opis</label>
+        <textarea id="ev-opis"></textarea>
+        <label for="ev-informator">Informator</label>
+        <textarea id="ev-informator"></textarea>
+        <label class="check-row">
+            <input type="checkbox" id="ev-zgoda"> Wymagana zgoda
+        </label>
+        <div id="attendance-block" style="display:none;">
+            <label>Twoja obecność</label>
+            <div class="status-tabs" id="attendance-tabs">
+                <button type="button" data-status="POTWIERDZONE">Będę</button>
+                <button type="button" data-status="NIEOBECNY">Nie będę</button>
+                <button type="button" data-status="NIEPOTWIERDZONE">Jeszcze nie wiem</button>
+            </div>
+        </div>
+        <div id="people-block" style="display:none;">
+            <label>Zgłoszenia</label>
+            <ul class="people" id="people-list"></ul>
+        </div>
+        <div class="modal-actions">
+            <a id="btn-bloki" class="secondary" style="display:none; margin-right:auto;" href="#">Bloki</a>
+            <button type="button" class="danger" id="btn-delete" style="display:none;">Usuń</button>
+            <button type="button" id="btn-save" style="display:none;">Zapisz</button>
+        </div>
+    </div>
+</div>
+
+<script th:src="@{/js/api.js}"></script>
+<script th:src="@{/js/wydarzenia.js}"></script>
+</body>
+</html>

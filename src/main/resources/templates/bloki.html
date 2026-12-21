@@ -1,0 +1,372 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title th:text="${wydarzenieTytul} + ' — bloki — ZHR'">
+        Bloki — ZHR
+    </title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/bloki.css}">
+</head>
+
+<body th:attr="data-wydarzenie-id=${wydarzenieId}">
+
+<div th:replace="~{fragments/topbar :: bar(active='wydarzenia')}"></div>
+
+<main class="container board-page">
+
+    <a class="back-link" th:href="@{/wydarzenia}">
+        Wróć do wydarzeń
+    </a>
+
+    <div class="board-toolbar">
+
+        <div>
+            <h1 th:text="${wydarzenieTytul}">
+                Wydarzenie
+            </h1>
+
+            <p class="board-sub">
+                Bloki tego wydarzenia. Tablica jest tylko tutaj i tylko dla kadry.
+            </p>
+        </div>
+
+        <div class="filters">
+
+            <div class="view-switch" role="tablist">
+
+                <button type="button"
+                        id="btn-view-board"
+                        class="secondary active">
+                    Tablica
+                </button>
+
+                <button type="button"
+                        id="btn-view-list"
+                        class="secondary">
+                    Lista
+                </button>
+
+                <button type="button"
+                        id="btn-view-calendar"
+                        class="secondary">
+                    Kalendarz
+                </button>
+
+            </div>
+
+            <button type="button" id="btn-new-blok">
+                Nowy blok
+            </button>
+
+        </div>
+
+    </div>
+
+    <div id="alert-box"
+         class="success hidden"
+         role="status">
+    </div>
+
+    <!-- TABLICA KANBAN -->
+
+    <div id="kanban" class="kanban"></div>
+
+    <!-- LISTA -->
+
+    <div id="lista-wrap" class="card hidden">
+
+        <table class="lista-table">
+
+            <thead>
+            <tr>
+                <th>Nazwa</th>
+                <th>Odpowiedzialny</th>
+                <th>Termin</th>
+                <th>Priorytet</th>
+                <th>Status</th>
+            </tr>
+            </thead>
+
+            <tbody id="lista"></tbody>
+
+        </table>
+
+    </div>
+
+    <!-- KALENDARZ / HARMONOGRAM -->
+
+    <div id="calendar-wrap" class="calendar-wrap hidden">
+
+        <div class="calendar-toolbar">
+
+            <div class="calendar-navigation">
+
+                <button type="button"
+                        class="secondary"
+                        id="calendar-prev">
+                    &lt;
+                </button>
+
+                <button type="button"
+                        class="secondary"
+                        id="calendar-today">
+                    Dzisiaj
+                </button>
+
+                <button type="button"
+                        class="secondary"
+                        id="calendar-next">
+                    &gt;
+                </button>
+
+            </div>
+
+            <h2 id="calendar-period">
+                Harmonogram
+            </h2>
+
+        </div>
+
+        <div class="calendar-legend">
+
+            <span>
+                <i class="calendar-dot status-do-zrobienia"></i>
+                Do zrobienia
+            </span>
+
+            <span>
+                <i class="calendar-dot status-w-trakcie"></i>
+                W trakcie
+            </span>
+
+            <span>
+                <i class="calendar-dot status-do-sprawdzenia"></i>
+                Do sprawdzenia
+            </span>
+
+            <span>
+                <i class="calendar-dot status-skonczone"></i>
+                Skończone
+            </span>
+
+        </div>
+
+        <div class="calendar-scroll">
+
+            <div id="calendar-grid" class="calendar-grid">
+                <!-- Generowane przez JavaScript -->
+            </div>
+
+        </div>
+
+        <div class="calendar-unscheduled">
+
+            <h3>Bloki bez zaplanowanego terminu</h3>
+
+            <p class="board-sub">
+                Przeciągnij blok na wybrany dzień i godzinę,
+                aby przypisać mu termin.
+            </p>
+
+            <div id="calendar-unscheduled-list"
+                 class="calendar-unscheduled-list">
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+
+<!-- MODAL BLOKU -->
+
+<div class="modal-overlay hidden"
+     id="modal-blok"
+     aria-hidden="true">
+
+    <section class="modal blok-modal"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="modal-blok-title">
+
+        <div class="modal-header">
+
+            <h2 id="modal-blok-title">
+                Nowy blok
+            </h2>
+
+            <button type="button"
+                    class="modal-close"
+                    id="modal-blok-close"
+                    aria-label="Zamknij">
+                &times;
+            </button>
+
+        </div>
+
+        <label for="blok-nazwa">
+            Nazwa
+        </label>
+
+        <input type="text"
+               id="blok-nazwa"
+               maxlength="200"
+               required>
+
+        <div class="form-row">
+
+            <div>
+
+                <label for="blok-status">
+                    Status
+                </label>
+
+                <select id="blok-status"></select>
+
+            </div>
+
+            <div>
+
+                <label for="blok-priorytet">
+                    Priorytet
+                </label>
+
+                <select id="blok-priorytet">
+
+                    <option value="NISKI">
+                        Niski
+                    </option>
+
+                    <option value="NORMALNY" selected>
+                        Normalny
+                    </option>
+
+                    <option value="WYSOKI">
+                        Wysoki
+                    </option>
+
+                    <option value="KRYTYCZNY">
+                        Krytyczny
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <label for="user-search">
+            Odpowiedzialny
+        </label>
+
+        <div class="user-picker">
+
+            <input type="search"
+                   id="user-search"
+                   autocomplete="off"
+                   placeholder="Wpisz nazwę użytkownika">
+
+            <div class="user-picker__results hidden"
+                 id="user-results">
+            </div>
+
+            <div class="user-picker__selected hidden"
+                 id="user-selected">
+
+                <span class="user-avatar"
+                      id="user-avatar">
+                    U
+                </span>
+
+                <span id="user-selected-name"></span>
+
+                <button type="button"
+                        id="user-clear"
+                        class="secondary"
+                        aria-label="Usuń przypisanie">
+                    Usuń
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="form-row">
+
+            <div>
+
+                <label for="blok-termin">
+                    Termin oddania
+                </label>
+
+                <input type="datetime-local"
+                       id="blok-termin"
+                       step="1800">
+
+            </div>
+
+            <div>
+
+                <label for="blok-start">
+                    Początek (opcjonalnie)
+                </label>
+
+                <input type="datetime-local"
+                       id="blok-start"
+                       step="1800">
+
+            </div>
+
+        </div>
+
+        <label for="blok-koniec">
+            Koniec (opcjonalnie)
+        </label>
+
+        <input type="datetime-local"
+               id="blok-koniec"
+               step="1800">
+
+        <label for="blok-szczegoly">
+            Szczegółowy plan
+        </label>
+
+        <textarea id="blok-szczegoly"
+                  rows="5">
+        </textarea>
+
+        <div class="modal-actions">
+
+            <button type="button"
+                    class="danger hidden"
+                    id="btn-blok-delete">
+                Usuń
+            </button>
+
+            <button type="button"
+                    class="secondary"
+                    id="btn-blok-cancel">
+                Anuluj
+            </button>
+
+            <button type="button"
+                    id="btn-blok-save">
+                Zapisz
+            </button>
+
+        </div>
+
+    </section>
+
+</div>
+
+<script th:src="@{/js/api.js}"></script>
+<script th:src="@{/js/bloki.js}"></script>
+
+</body>
+</html>

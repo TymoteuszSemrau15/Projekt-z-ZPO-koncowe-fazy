@@ -1,0 +1,308 @@
+.usr-strona {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 28px 24px 64px;
+}
+
+.usr-naglowek {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    align-items: flex-start;
+    margin-bottom: 16px;
+}
+
+.usr-naglowek h1 {
+    margin: 4px 0;
+    font-size: 2rem;
+}
+
+.usr-opis {
+    margin: 0;
+    color: var(--text-dim);
+}
+
+.usr-akcje {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.usr-narzedzia {
+    display: grid;
+    grid-template-columns: minmax(200px, 1.6fr) minmax(140px, 0.8fr) minmax(120px, 0.7fr);
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.usr-narzedzia label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-dim);
+}
+
+.usr-narzedzia input,
+.usr-narzedzia select,
+.usr-modal-karta input,
+.usr-modal-karta select,
+.usr-szczegoly input,
+.usr-szczegoly select,
+.usr-szczegoly textarea {
+    width: 100%;
+    height: 42px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0 12px;
+    font: inherit;
+    background: #fff;
+    color: var(--text);
+}
+
+.usr-szczegoly textarea {
+    height: auto;
+    min-height: 72px;
+    padding: 10px 12px;
+    resize: vertical;
+}
+
+.usr-uklad {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(320px, 0.95fr);
+    gap: 16px;
+    align-items: start;
+}
+
+.usr-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+}
+
+.usr-meta {
+    margin-bottom: 8px;
+    color: var(--text-dim);
+    font-size: 0.9rem;
+}
+
+.usr-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 560px;
+}
+
+.usr-table th,
+.usr-table td {
+    text-align: left;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+}
+
+.usr-table th {
+    background: #f8fafc;
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent-dark);
+}
+
+.usr-table tbody tr {
+    cursor: pointer;
+}
+
+.usr-table tbody tr:hover td {
+    background: #f8fbff;
+}
+
+.usr-table tbody tr.aktywny td {
+    background: var(--accent-light, #e8f0fe);
+}
+
+.usr-login {
+    font-weight: 700;
+    color: var(--accent-dark);
+}
+
+.usr-badge {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    background: #eef2ff;
+    color: var(--accent-dark);
+}
+
+.usr-badge.off {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.usr-szczegoly {
+    position: sticky;
+    top: 16px;
+    padding: 18px;
+    max-height: calc(100vh - 40px);
+    overflow: auto;
+}
+
+.usr-szczegoly h2 {
+    margin: 0 0 4px;
+    color: var(--accent-dark);
+    font-size: 1.25rem;
+}
+
+.usr-szczegoly .usr-meta-line {
+    color: var(--text-dim);
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+}
+
+.usr-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.usr-grid label,
+.usr-szczegoly > form > label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--accent-dark);
+}
+
+.usr-grid .pelne {
+    grid-column: 1 / -1;
+}
+
+.usr-btn-rzad {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.usr-pusto {
+    text-align: center;
+    color: var(--text-dim);
+    padding: 36px 12px;
+}
+
+.usr-sekcja {
+    margin: 18px 0 8px;
+    font-size: 0.95rem;
+    color: var(--accent-dark);
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+}
+
+.usr-lista-powiazan {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.usr-lista-powiazan li {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.9rem;
+}
+
+.usr-lista-powiazan li span {
+    color: var(--text-dim);
+    white-space: nowrap;
+}
+
+.usr-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+}
+
+.usr-modal-tlo {
+    position: absolute;
+    inset: 0;
+    background: rgba(16, 32, 64, 0.45);
+}
+
+.usr-modal-karta {
+    position: relative;
+    width: min(480px, 100%);
+    background: #fff;
+    border-radius: 16px;
+    border-top: 4px solid var(--orange, #e67e22);
+    box-shadow: 0 20px 50px rgba(16, 32, 64, 0.25);
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.usr-modal-pasek {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.usr-modal-pasek h2 {
+    margin: 0;
+    color: var(--accent-dark);
+}
+
+.usr-x {
+    background: transparent;
+    border: 0;
+    font-size: 1.6rem;
+    color: var(--text-dim);
+    cursor: pointer;
+}
+
+.usr-modal-karta label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--accent-dark);
+}
+
+.usr-podpowiedz {
+    margin: 0;
+    color: var(--text-dim);
+    font-size: 0.82rem;
+}
+
+.usr-modal-stopka {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+@media (max-width: 900px) {
+    .usr-uklad {
+        grid-template-columns: 1fr;
+    }
+    .usr-szczegoly {
+        position: static;
+        max-height: none;
+    }
+    .usr-narzedzia {
+        grid-template-columns: 1fr;
+    }
+    .usr-grid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sprawności - ZHR</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/sprawnosci.css}">
+</head>
+<body>
+<div th:replace="~{fragments/topbar :: bar(active='sprawnosci')}"></div>
+
+<main class="spr-strona">
+    <header class="spr-naglowek">
+        <div>
+            <p class="module-eyebrow">PANEL JEDNOSTKI</p>
+            <h1>Sprawności</h1>
+            <p class="spr-opis">Układ jak w książeczce: działy na górze, pod nimi ścieżki z oznaczeniami.</p>
+        </div>
+        <div class="spr-akcje">
+            <button type="button" class="secondary" id="btn-odswiez">Odśwież</button>
+            <button type="button" id="btn-dodaj">Dodaj sprawność</button>
+        </div>
+    </header>
+
+    <div id="alert-box" class="hidden" role="status" aria-live="polite"></div>
+
+    <div class="spr-narzedzia">
+        <label>Szukaj
+            <input id="filtr-szukaj" type="search" placeholder="Nazwa, dział, zadania…">
+        </label>
+        <label>Dział
+            <select id="filtr-dzial">
+                <option value="">Wszystkie działy</option>
+            </select>
+        </label>
+        <label>Oznaczenie
+            <select id="filtr-gwiazdki">
+                <option value="">Wszystkie</option>
+                <option value="1">★</option>
+                <option value="2">★★</option>
+                <option value="3">★★★</option>
+                <option value="4">M (mistrzowska)</option>
+                <option value="5">P (próba)</option>
+                <option value="0">Bez oznaczenia</option>
+            </select>
+        </label>
+    </div>
+
+    <div class="spr-uklad">
+        <section id="spr-lista" class="spr-lista"></section>
+        <aside id="spr-szczegoly" class="spr-szczegoly mag-karta">
+            <p class="spr-pusto">Wybierz sprawność z listy.</p>
+        </aside>
+    </div>
+</main>
+
+<div id="modal-sprawnosc" class="spr-modal hidden" role="dialog" aria-modal="true">
+    <div class="spr-modal-tlo" data-zamknij="modal-sprawnosc"></div>
+    <form class="spr-modal-karta" id="form-sprawnosc">
+        <div class="spr-modal-pasek">
+            <h2 id="modal-sprawnosc-tytul">Dodaj sprawność</h2>
+            <button type="button" class="spr-x" data-zamknij="modal-sprawnosc" aria-label="Zamknij">×</button>
+        </div>
+        <input type="hidden" id="spr-id">
+        <label>
+            Nazwa
+            <input id="spr-nazwa" required maxlength="200" placeholder="np. Sobieradek Obozowy">
+        </label>
+        <label>
+            Dział
+            <input id="spr-dzial" list="lista-dzialow" maxlength="150" placeholder="np. Obozownictwo i przyroda">
+            <datalist id="lista-dzialow"></datalist>
+        </label>
+        <p class="spr-podpowiedz">Dział możesz wybrać z listy albo wpisać nowy — trafi na listę kategorii.</p>
+        <label>
+            Oznaczenie
+            <select id="spr-gwiazdki">
+                <option value="1">★ (1)</option>
+                <option value="2">★★ (2)</option>
+                <option value="3">★★★ (3)</option>
+                <option value="4">M — mistrzowska</option>
+                <option value="5">P — próba</option>
+                <option value="0">Bez oznaczenia</option>
+            </select>
+        </label>
+        <label>
+            Wzór do wyszycia (ikona)
+            <input id="spr-wzor-plik" type="file" accept="image/jpeg,image/png,image/gif,image/webp">
+        </label>
+        <div id="spr-wzor-podglad" class="spr-wzor-podglad hidden"></div>
+        <input type="hidden" id="spr-wzor-nazwa">
+        <label>
+            Zadania do zrealizowania
+            <textarea id="spr-zadania" rows="6" placeholder="Lista wymagań, punktami…"></textarea>
+        </label>
+        <div class="spr-modal-stopka">
+            <button type="button" class="secondary" data-zamknij="modal-sprawnosc">Anuluj</button>
+            <button type="submit">Zapisz</button>
+        </div>
+    </form>
+</div>
+
+<div id="modal-przyznaj" class="spr-modal hidden" role="dialog" aria-modal="true">
+    <div class="spr-modal-tlo" data-zamknij="modal-przyznaj"></div>
+    <form class="spr-modal-karta" id="form-przyznaj">
+        <div class="spr-modal-pasek">
+            <h2>Przyznaj sprawność</h2>
+            <button type="button" class="spr-x" data-zamknij="modal-przyznaj" aria-label="Zamknij">×</button>
+        </div>
+        <p id="przyznaj-opis" class="spr-podpowiedz"></p>
+        <label>
+            Harcerz
+            <select id="przyznaj-harcerz" required></select>
+        </label>
+        <div class="spr-modal-stopka">
+            <button type="button" class="secondary" data-zamknij="modal-przyznaj">Anuluj</button>
+            <button type="submit">Przyznaj</button>
+        </div>
+    </form>
+</div>
+
+<div id="modal-powiaz" class="spr-modal hidden" role="dialog" aria-modal="true">
+    <div class="spr-modal-tlo" data-zamknij="modal-powiaz"></div>
+    <form class="spr-modal-karta" id="form-powiaz">
+        <div class="spr-modal-pasek">
+            <h2>Powiąż inną sprawność</h2>
+            <button type="button" class="spr-x" data-zamknij="modal-powiaz" aria-label="Zamknij">×</button>
+        </div>
+        <label>
+            Szukaj sprawności
+            <input id="powiaz-szukaj" type="search" placeholder="Nazwa…">
+        </label>
+        <label>
+            Sprawność
+            <select id="powiaz-wybor" required></select>
+        </label>
+        <div class="spr-modal-stopka">
+            <button type="button" class="secondary" data-zamknij="modal-powiaz">Anuluj</button>
+            <button type="submit">Powiąż</button>
+        </div>
+    </form>
+</div>
+
+<script th:src="@{/js/api.js}"></script>
+<script th:src="@{/js/sprawnosci.js}"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Użytkownicy - ZHR</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/admin-users.css}">
+</head>
+<body th:attr="data-is-admin=${isAdmin}">
+<div th:replace="~{fragments/topbar :: bar(active='uzytkownicy')}"></div>
+
+<main class="usr-strona">
+    <header class="usr-naglowek">
+        <div>
+            <p class="module-eyebrow">ADMINISTRACJA</p>
+            <h1>Użytkownicy</h1>
+            <p class="usr-opis">Konta, role, dane harcerza, telefony, rodzice, próby i sprawności.</p>
+        </div>
+        <div class="usr-akcje">
+            <button type="button" class="secondary" id="btn-odswiez">Odśwież</button>
+            <button type="button" id="btn-new-user" th:if="${isAdmin}">+ Nowy użytkownik</button>
+        </div>
+    </header>
+
+    <div id="alert-box" class="hidden" role="status" aria-live="polite"></div>
+
+    <div class="usr-narzedzia">
+        <label>Szukaj
+            <input type="search" id="filter-q" placeholder="Login, e-mail, imię, telefon…">
+        </label>
+        <label>Rola
+            <select id="filter-rola">
+                <option value="">Wszystkie role</option>
+                <option value="ADMIN">ADMIN</option>
+                <option value="DRUZYNOWY">DRUŻYNOWY</option>
+                <option value="KADROWICZ">KADROWICZ</option>
+                <option value="ZASTEPOWY">ZASTĘPOWY</option>
+                <option value="HARCERZ">HARCERZ</option>
+                <option value="RODZIC">RODZIC</option>
+                <option value="GOSC">GOŚĆ</option>
+            </select>
+        </label>
+        <label>Status
+            <select id="filter-status">
+                <option value="">Wszyscy</option>
+                <option value="1">Aktywni</option>
+                <option value="0">Nieaktywni</option>
+            </select>
+        </label>
+    </div>
+
+    <div class="usr-uklad">
+        <section class="usr-lista-wrap">
+            <div class="usr-meta" id="usr-meta">—</div>
+            <div class="usr-card">
+                <table class="usr-table">
+                    <thead>
+                    <tr>
+                        <th>Login</th>
+                        <th>Imię i nazwisko</th>
+                        <th>Rola</th>
+                        <th>Zastęp</th>
+                        <th>Status</th>
+                    </tr>
+                    </thead>
+                    <tbody id="users-tbody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <aside id="usr-szczegoly" class="usr-szczegoly usr-card">
+            <p class="usr-pusto">Wybierz użytkownika z listy.</p>
+        </aside>
+    </div>
+</main>
+
+<!-- Modal: nowe konto -->
+<div id="modal-user" class="usr-modal hidden" role="dialog" aria-modal="true">
+    <div class="usr-modal-tlo" data-zamknij="modal-user"></div>
+    <form class="usr-modal-karta" id="form-user">
+        <div class="usr-modal-pasek">
+            <h2>Nowy użytkownik</h2>
+            <button type="button" class="usr-x" data-zamknij="modal-user" aria-label="Zamknij">×</button>
+        </div>
+        <label>Login
+            <input id="user-login" required maxlength="64" autocomplete="off">
+        </label>
+        <label>E-mail
+            <input id="user-email" type="email" required maxlength="128">
+        </label>
+        <label>Hasło (min. 8 znaków)
+            <input id="user-haslo" type="password" required minlength="8" autocomplete="new-password">
+        </label>
+        <label>Rola
+            <select id="user-rola">
+                <option value="HARCERZ">HARCERZ</option>
+                <option value="ZASTEPOWY">ZASTĘPOWY</option>
+                <option value="KADROWICZ">KADROWICZ</option>
+                <option value="DRUZYNOWY">DRUŻYNOWY</option>
+                <option value="RODZIC">RODZIC</option>
+                <option value="GOSC">GOŚĆ</option>
+                <option value="ADMIN">ADMIN</option>
+            </select>
+        </label>
+        <p class="usr-podpowiedz">Konto rodzica: wybierz rolę RODZIC, potem w karcie harcerza przypisz rodzica do dziecka.</p>
+        <div class="usr-modal-stopka">
+            <button type="button" class="secondary" data-zamknij="modal-user">Anuluj</button>
+            <button type="submit">Utwórz konto</button>
+        </div>
+    </form>
+</div>
+
+<!-- Modal: zmiana hasła -->
+<div id="modal-haslo" class="usr-modal hidden" role="dialog" aria-modal="true">
+    <div class="usr-modal-tlo" data-zamknij="modal-haslo"></div>
+    <form class="usr-modal-karta" id="form-haslo">
+        <div class="usr-modal-pasek">
+            <h2>Zmiana hasła</h2>
+            <button type="button" class="usr-x" data-zamknij="modal-haslo" aria-label="Zamknij">×</button>
+        </div>
+        <p id="haslo-opis" class="usr-podpowiedz"></p>
+        <label>Nowe hasło (min. 8 znaków)
+            <input id="haslo-nowe" type="password" required minlength="8" autocomplete="new-password">
+        </label>
+        <label>Powtórz hasło
+            <input id="haslo-powtorz" type="password" required minlength="8" autocomplete="new-password">
+        </label>
+        <div class="usr-modal-stopka">
+            <button type="button" class="secondary" data-zamknij="modal-haslo">Anuluj</button>
+            <button type="submit">Zapisz hasło</button>
+        </div>
+    </form>
+</div>
+
+<script th:src="@{/js/api.js}"></script>
+<script th:src="@{/js/admin-users.js}"></script>
+</body>
+</html>

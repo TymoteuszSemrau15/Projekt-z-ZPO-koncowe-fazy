@@ -1,0 +1,23 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pomysły - ZHR</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/moduly.css}">
+</head>
+<body>
+<div th:replace="~{fragments/topbar :: bar(active='pomysly')}"></div>
+
+<main th:replace="~{fragments/module-shell :: shell(
+    'pomysly',
+    'Koszyk pomysłów',
+    'Pomysłem na zbiórkę jest choćby wspólna realizacja sprawności. Obowiązkowe trzeba zrobić wszystkie, drugorzędne są ważne, dodatkowe — gdy zostanie czas.'
+)}"></main>
+
+<script th:src="@{/js/api.js}"></script>
+<script th:src="@{/js/moduly.js}"></script>
+</body>
+</html>

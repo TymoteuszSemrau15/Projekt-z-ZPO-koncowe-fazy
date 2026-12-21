@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<section th:fragment="shell(moduleKey, pageTitle, pageDescription)"
+         class="module-container"
+         th:attr="data-module=${moduleKey}">
+
+    <header class="module-heading">
+
+        <div>
+            <p class="module-eyebrow">PANEL JEDNOSTKI</p>
+
+            <h1 th:text="${pageTitle}">Moduł</h1>
+
+            <p class="module-description"
+               th:text="${pageDescription}">
+                Zarządzanie danymi modułu.
+            </p>
+        </div>
+
+        <div class="module-toolbar">
+
+            <button type="button"
+                    class="btn secondary"
+                    id="btn-refresh">
+                Odśwież
+            </button>
+
+            <button type="button"
+                    class="btn"
+                    id="btn-new">
+                Dodaj
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <div id="alert-box"
+         class="hidden"
+         role="status"
+         aria-live="polite">
+    </div>
+
+    <div id="module-context" class="module-context"></div>
+
+
+    <div class="module-filters">
+
+        <label class="filter-search">
+            <span>Szukaj</span>
+
+            <input id="filter-q"
+                   type="search"
+                   placeholder="Wpisz szukaną frazę...">
+        </label>
+
+        <label id="secondary-filter-wrap"
+               class="filter-secondary">
+
+            <span>Filtr</span>
+
+            <select id="filter-secondary">
+                <option value="">Wszystkie</option>
+            </select>
+
+        </label>
+
+    </div>
+
+
+    <div class="module-layout">
+
+        <section class="module-list-panel">
+
+            <div class="module-panel-heading">
+
+                <h2 id="list-heading"
+                    th:text="${pageTitle}">
+                    Lista
+                </h2>
+
+                <span id="list-count">0 pozycji</span>
+
+            </div>
+
+            <div id="module-list" class="module-list"></div>
+
+            <div id="module-empty" class="module-empty hidden">
+
+                <strong>Brak pozycji</strong>
+
+                <p>Nie znaleziono danych do wyświetlenia.</p>
+
+            </div>
+
+        </section>
+
+
+        <section id="module-detail"
+                 class="module-detail-panel">
+
+            <div class="detail-placeholder">
+
+                <div class="empty-icon">✦</div>
+
+                <h3>Wybierz pozycję</h3>
+
+                <p>
+                    Wybierz element z listy,
+                    aby zobaczyć szczegóły.
+                </p>
+
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <div id="module-modal"
+         class="module-modal hidden"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="modal-title">
+
+        <div class="module-modal-backdrop"
+             data-modal-close>
+        </div>
+
+        <div class="module-modal-card">
+
+            <div class="module-modal-heading">
+
+                <h2 id="modal-title">Dodaj pozycję</h2>
+
+                <button type="button"
+                        id="modal-close"
+                        class="modal-x"
+                        aria-label="Zamknij">
+                    ×
+                </button>
+
+            </div>
+
+            <form id="module-form">
+
+                <div id="module-form-fields"
+                     class="module-form-fields">
+                </div>
+
+                <div class="module-modal-actions">
+
+                    <button type="button"
+                            id="modal-cancel"
+                            class="btn secondary">
+                        Anuluj
+                    </button>
+
+                    <button type="submit" class="btn">
+                        Zapisz
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+</body>
+</html>

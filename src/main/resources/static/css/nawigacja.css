@@ -1,0 +1,228 @@
+
+/* ==========================================
+   ZHR - NAWIGACJA
+   ========================================== */
+
+.topbar-wrapper {
+    width: 100%;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    min-height: 82px;
+    padding: 14px 28px;
+    flex-wrap: wrap;
+    box-sizing: border-box;
+}
+
+.topbar .brand {
+    flex-shrink: 0;
+    color: #fff;
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-decoration: none;
+}
+
+.topbar .main-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: 1;
+    min-width: 0;
+    gap: 20px;
+}
+
+.nav-groups {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.nav-dropdown {
+    position: relative;
+    display: block;
+}
+
+.nav-dropdown summary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 11px 17px;
+    color: rgba(255,255,255,.95);
+    font-size: .9rem;
+    font-weight: 700;
+    border-radius: 9px;
+    cursor: pointer;
+    user-select: none;
+    list-style: none;
+    transition: background .2s, color .2s;
+}
+
+.nav-dropdown summary::-webkit-details-marker {
+    display: none;
+}
+
+.nav-dropdown summary::after {
+    content: "▾";
+    font-size: .8rem;
+    transition: transform .2s;
+}
+
+.nav-dropdown[open] summary::after {
+    transform: rotate(180deg);
+}
+
+.nav-dropdown summary:hover,
+.nav-dropdown[open] summary,
+.nav-dropdown.has-active summary {
+    background: var(--orange);
+    color: #fff;
+}
+
+.nav-dropdown-menu {
+    position: absolute;
+    z-index: 1000;
+    top: calc(100% + 9px);
+    left: 0;
+    min-width: 215px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 8px;
+    background: #102040;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 11px;
+    box-shadow: 0 12px 30px rgba(0,0,0,.25);
+}
+
+.nav-dropdown-menu a {
+    display: block;
+    padding: 11px 13px;
+    color: rgba(255,255,255,.92) !important;
+    font-size: .88rem;
+    font-weight: 600;
+    text-decoration: none !important;
+    border-radius: 7px;
+    transition: background .15s, color .15s;
+}
+
+.nav-dropdown-menu a:hover {
+    background: rgba(255,255,255,.13);
+    color: #fff !important;
+}
+
+.nav-dropdown-menu a.active {
+    background: var(--orange);
+    color: #fff !important;
+}
+
+.nav-account {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.nav-account form {
+    margin: 0;
+}
+
+.user-chip {
+    display: inline-block;
+    padding: 7px 12px;
+    background: rgba(255,255,255,.12);
+    color: #fff;
+    font-size: .88rem;
+    font-weight: 700;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+.logout-btn {
+    cursor: pointer;
+}
+
+/* ==========================================
+   RESPONSYWNOŚĆ
+   ========================================== */
+
+@media (max-width: 1100px) {
+
+    .topbar {
+        gap: 15px;
+        padding: 14px 18px;
+    }
+
+    .topbar .main-navigation {
+        gap: 12px;
+    }
+
+    .nav-groups {
+        gap: 6px;
+    }
+
+    .nav-dropdown summary {
+        padding: 10px 12px;
+        font-size: .84rem;
+    }
+}
+
+@media (max-width: 800px) {
+
+    .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .topbar .main-navigation {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .nav-groups {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .nav-account {
+        width: 100%;
+        justify-content: space-between;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .topbar {
+        padding: 12px;
+    }
+
+    .nav-groups {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+    }
+
+    .nav-dropdown {
+        width: 100%;
+    }
+
+    .nav-dropdown summary {
+        justify-content: space-between;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .nav-dropdown-menu {
+        position: static;
+        width: 100%;
+        box-sizing: border-box;
+        margin-top: 5px;
+    }
+}
