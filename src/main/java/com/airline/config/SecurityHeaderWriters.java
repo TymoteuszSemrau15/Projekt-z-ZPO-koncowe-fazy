@@ -1,4 +1,3 @@
-
 package com.airline.config;
 
 import org.springframework.security.web.header.HeaderWriter;
@@ -21,6 +20,7 @@ public final class SecurityHeaderWriters {
                     + "img-src 'self' data:; "
                     + "font-src 'self'; "
                     + "connect-src 'self'; "
+                    + "frame-src 'self' https://calendar.google.com; "
                     + "frame-ancestors 'self'; "
                     + "base-uri 'self'; "
                     + "form-action 'self'; "
